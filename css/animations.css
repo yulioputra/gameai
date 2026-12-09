@@ -1,0 +1,13 @@
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@keyframes float{50%{transform:translateY(-.12em) rotate(-1.5deg)}}
+@keyframes pulse{50%{box-shadow:0 0 1em #8aff6b;transform:scale(1.07)}}
+@keyframes starpop{0%{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.5) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,1em)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-1em)}}
+@keyframes rise{from{opacity:0;transform:translateY(1em)}to{opacity:1;transform:none}}
+.scr{animation:fadeIn .3s}
+.scr>*{animation:rise .45s both}.scr>*:nth-child(2){animation-delay:.07s}.scr>*:nth-child(3){animation-delay:.14s}.scr>*:nth-child(4){animation-delay:.21s}.scr>*:nth-child(5){animation-delay:.28s}.scr>*:nth-child(n+6){animation-delay:.35s}
+.scr h1{animation:pop .6s both}.scr h1.title{animation:pop .8s both,float 3s ease-in-out .8s infinite}
+.b{transition:transform .1s,filter .15s}.b:hover:not(:disabled){transform:translateY(-.12em) scale(1.06);filter:brightness(1.12)}.b:active:not(:disabled){transform:translateY(.12em) scale(.96)}
+.star{display:inline-block;font-size:1.2em;animation:starpop .55s both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

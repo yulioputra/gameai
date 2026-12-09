@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bird Sling Adventure</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#7ec8ff"><link rel="icon" href="assets/images/icons/favicon-32.png"><link rel="apple-touch-icon" href="assets/images/icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css"></head><body>
+<div id="rot">Putar layar ke mode landscape</div>
+<div id="w"><canvas id="cv" width="960" height="540"></canvas>
+<div id="hud" style="display:none">
+<button id="bp" class="b s hb" style="left:.5em;top:.5em" title="Jeda (Esc)" onclick="pause()"></button>
+<button id="br" class="b s hb" style="left:3.4em;top:.5em" title="Ulangi (R)" onclick="play(lv)"></button>
+<button id="bm" class="b s hb" style="left:6.3em;top:.5em" title="Suara (M)" onclick="setSnd()"></button>
+<button id="bk" class="b s hb sk" style="right:.5em;bottom:3.6em" title="Skill (Spasi)" onpointerdown="useSkill(event)"></button>
+<button id="ba" class="b s hb" style="right:.5em;bottom:.5em" title="Target Aim" onclick="usePu('aim')"></button>
+<button id="be" class="b s hb" style="right:5em;bottom:.5em" title="Extra Bird" onclick="usePu('ex')"></button>
+</div><div id="ui"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/state.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/edu.js"></script>
+<script src="js/level.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/input.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui2.js"></script>
+<script src="js/bank2.js"></script>
+<script src="js/fx2.js"></script>
+<script src="js/v10.js"></script>
+<script src="js/main.js"></script>
+</body></html>
