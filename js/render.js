@@ -13,12 +13,13 @@ if(drag&&cur){c.strokeStyle='#3a1c0a';c.lineWidth=5;c.beginPath();c.moveTo(SX-18
 let x=mx,y=my,vx=(SX-mx)*.2,vy=(SY-my)*.2;const N=aimOn?70:24;for(let i=0;i<N;i++){x+=vx;y+=vy;vy+=.278;vx*=.99;vy*=.99;if(i%3==0&&y<GY){c.fillStyle='rgba(255,255,255,'+(.9-i/N*.7)+')';c.beginPath();c.arc(x,y,4-i/N*2,0,7);c.fill()}}const pw=Math.round(Math.hypot(SX-mx,SY-my)/85*100);c.fillStyle='#fff';c.strokeStyle='rgba(0,0,0,.6)';c.lineWidth=3;c.font='bold 14px system-ui';c.textAlign='center';c.strokeText(pw+'%',mx,my-24);c.fillText(pw+'%',mx,my-24);c.textAlign='left'}
 for(const b of Composite.allBodies(E.world)){if(b.label=='ground'||b.dead)continue;if(b.frz>0){c.strokeStyle='#9fe3ff';c.lineWidth=4;c.beginPath();c.arc(b.position.x,b.position.y,(b.r||Math.max(b.w||20,b.h||20)/2)+4,0,7);c.stroke();b.frz--}
 if(b.label=='bird'){bird(b.position.x,b.position.y+(b.isStatic&&!drag?Math.sin(tt/12)*2:0),BC[b.t],b.angle,b.sc)}
-else if(b.label=='pig'){pg(b);if(EDU&&b.ans!=null)ansTag(b)}
+else if(b.label=='pig')pg(b)
 else drawBlock(b)}
 for(const p of parts){c.fillStyle=p.c;c.globalAlpha=p.l/35;c.fillRect(p.x,p.y,p.s,p.s)}c.globalAlpha=1;
+if(EDU)ansTags();
 for(let i=0;i<q.length;i++)bird(28+i*34,H-24-Math.abs(Math.sin(tt/18+i))*5,BC[q[i]],0);
 hudDraw(w);c.fillStyle='#fff';c.strokeStyle='rgba(0,0,0,.6)';c.lineWidth=4;c.font='bold 18px system-ui';
-if(lv==1&&st=='aim'&&!drag){const k=(tt%90)/90;c.fillStyle='rgba(255,255,255,'+(1-k)+')';c.beginPath();c.arc(SX-k*70,SY+k*30,10,0,7);c.fill();c.font='bold 18px system-ui';c.fillStyle='#fff'}if(lv<=2&&st=='aim'){c.textAlign='center';c.strokeText('Tarik burung ke belakang lalu lepas!',W/2,90);c.fillText('Tarik burung ke belakang lalu lepas!',W/2,90)}
+if(lv==1&&st=='aim'&&!drag){const k=(tt%90)/90;c.fillStyle='rgba(255,255,255,'+(1-k)+')';c.beginPath();c.arc(SX-k*70,SY+k*30,10,0,7);c.fill();c.font='bold 18px system-ui';c.fillStyle='#fff'}if(lv<=2&&st=='aim'&&!drag&&!fx.nt){const hy=EDU?122:90;c.textAlign='center';c.strokeText('Tarik burung ke belakang lalu lepas!',W/2,hy);c.fillText('Tarik burung ke belakang lalu lepas!',W/2,hy)}
 if(lv<=2&&st=='fly'&&lv==2&&!EDU&&fl.some(b=>b.t!='r')){c.textAlign='center';c.strokeText('Ketuk layar untuk skill burung!',W/2,90);c.fillText('Ketuk layar untuk skill burung!',W/2,90)}
 c.textAlign='left'}
 
